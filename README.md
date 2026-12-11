@@ -1,7 +1,7 @@
 <h1 align="center">💫 About Me</h1>
 
 <p align="center">
-Saya siswa RPL (Rekayasa Perangkat Lunak) dan streamer yang senang mengeksplorasi teknologi & dunia game.
+Saya mahasiswa Teknik informatika dan streamer yang senang mengeksplorasi teknologi & dunia game.
 </p>
 
 ---
