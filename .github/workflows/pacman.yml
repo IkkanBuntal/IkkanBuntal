@@ -2,13 +2,17 @@ name: Generate pacman animation
 
 on:
   schedule: # execute every 12 hours
-    - cron: "* */12 * * *"
+    - cron: "0 */12 * * *"
 
   workflow_dispatch:
 
   push:
     branches:
-    - main
+      - main
+
+concurrency:
+  group: output-branch
+  cancel-in-progress: false
 
 jobs:
   generate:
@@ -23,9 +27,28 @@ jobs:
         with:
           github_user_name: ${{ github.repository_owner }}
 
+      - name: checkout existing output branch
+        uses: actions/checkout@v4
+        continue-on-error: true
+        with:
+          ref: output
+          path: prev_output
+
+      - name: preserve other files on output branch
+        run: |
+          if [ -d prev_output ]; then
+            mkdir -p dist
+            for f in prev_output/*; do
+              [ -e "$f" ] || continue
+              base="$(basename "$f")"
+              if [ ! -e "dist/$base" ]; then
+                cp -r "$f" "dist/$base"
+              fi
+            done
+          fi
 
       - name: push pacman-contribution-graph.svg to the output branch
-        uses: crazy-max/ghaction-github-pages@v3.1.0
+        uses: crazy-max/ghaction-github-pages@v4
         with:
           target_branch: output
           build_dir: dist
