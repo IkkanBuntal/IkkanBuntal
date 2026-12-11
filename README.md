@@ -49,7 +49,7 @@ Saya mahasiswa Teknik informatika dan streamer yang senang mengeksplorasi teknol
 ---
 
 ### 📫 Contact
-- Instagram: [@ikkanbuntal](https://www.instagram.com/ikkanbuntal)
+- Instagram: [@ikkan.m4](https://www.instagram.com/ikkan.mp4/)
 - GitHub: [IkkanBuntal](https://github.com/IkkanBuntal)
 
 ---
